@@ -34,5 +34,7 @@
   },
   "primaryTokenAttribute": "vitality",
   "socket": false,
-  "background": ""
+  "background": "",
+  "manifest": "https://raw.githubusercontent.com/antoniosantos8520-cyber/Storm-of-Ravens/main/system.json",
+  "download": "https://github.com/antoniosantos8520-cyber/Storm-of-Ravens/archive/refs/heads/main.zip"
 }

@@ -1,0 +1,158 @@
+<section class="sr-gmtools">
+
+  {{!-- HEADER --}}
+  <header class="sr-gm-header">
+    <span class="sr-gm-title">GM Tools</span>
+    <div class="sr-gm-tab-icons">
+      <button type="button" class="sr-gm-tab-btn {{#if (eq activeTab 'players')}}active{{/if}}" data-tab="players" title="Players">
+        <i class="fa-solid fa-users"></i>
+      </button>
+      <button type="button" class="sr-gm-tab-btn {{#if (eq activeTab 'areas')}}active{{/if}}" data-tab="areas" title="Areas">
+        <i class="fa-solid fa-map"></i>
+      </button>
+    </div>
+  </header>
+
+  <div class="sr-gm-content">
+
+    {{!-- PLAYERS TAB --}}
+    <section class="sr-gm-tab-page" data-tab="players">
+
+      {{!-- Bulk actions --}}
+      <div class="sr-gm-bulk-bar">
+        <button type="button" class="sr-gm-bulk-btn" data-action="reset-all-turns">
+          <i class="fa-solid fa-rotate"></i> Reset All Turns
+        </button>
+        <button type="button" class="sr-gm-bulk-btn sr-gm-bulk-chapter" data-action="reset-all-chapters">
+          <i class="fa-solid fa-book"></i> Reset All Chapters
+        </button>
+      </div>
+
+      {{#if champions.length}}
+      {{#each champions}}
+      <div class="sr-gm-player-card" data-actor-id="{{this.id}}">
+
+        <div class="sr-gm-player-header">
+          <img class="sr-gm-player-img" src="{{this.img}}" alt="{{this.name}}">
+          <span class="sr-gm-player-name">{{this.name}}</span>
+          {{#if this.shock.atDeathsDoor}}
+          <span class="sr-gm-badge sr-gm-badge-danger" title="At Death's Door">
+            <i class="fa-solid fa-skull"></i>
+          </span>
+          {{/if}}
+        </div>
+
+        <div class="sr-gm-creeds-row">
+          <span class="sr-gm-creeds-label">Creeds</span>
+          {{#each this.creeds}}
+          <div class="sr-gm-creed-item {{#if this.evoked}}evoked{{/if}}" data-creed="{{this.key}}">
+            <span class="sr-gm-creed-label">{{this.label}}</span>
+            <span class="sr-gm-creed-val">{{this.value}}</span>
+            <div class="sr-gm-creed-arrows">
+              <button type="button" class="sr-gm-creed-btn" data-action="creed-up"><i class="fa-solid fa-plus"></i></button>
+              <button type="button" class="sr-gm-creed-btn" data-action="creed-down"><i class="fa-solid fa-minus"></i></button>
+            </div>
+          </div>
+          {{/each}}
+        </div>
+
+        <div class="sr-gm-vit-row">
+          <label class="sr-gm-label">Vitality</label>
+          <button type="button" class="sr-gm-vit-btn" data-action="vit-down"><i class="fa-solid fa-minus"></i></button>
+          <input type="number" class="sr-gm-vit-input" value="{{this.vitality.value}}" min="0" max="{{this.vitality.max}}">
+          <span class="sr-gm-vit-sep">/</span>
+          <span class="sr-gm-vit-max">{{this.vitality.max}}</span>
+          <button type="button" class="sr-gm-vit-btn" data-action="vit-up"><i class="fa-solid fa-plus"></i></button>
+          <div class="sr-gm-vit-bar-track">
+            <div class="sr-gm-vit-bar-fill" data-vit="{{this.vitality.value}}" data-max="{{this.vitality.max}}"></div>
+          </div>
+        </div>
+
+        <div class="sr-gm-qualities-row">
+          <span class="sr-gm-quality" title="Might"><i class="fa-solid fa-fist-raised"></i> {{this.qualities.might.value}}</span>
+          <span class="sr-gm-quality" title="Poise"><i class="fa-solid fa-feather-pointed"></i> {{this.qualities.poise.value}}</span>
+          <span class="sr-gm-quality" title="Wisdom"><i class="fa-solid fa-eye"></i> {{this.qualities.wisdom.value}}</span>
+          <span class="sr-gm-quality" title="Cunning"><i class="fa-solid fa-mask"></i> {{this.qualities.cunning.value}}</span>
+          <span class="sr-gm-quality" title="Defense"><i class="fa-solid fa-shield"></i> {{this.defense}}</span>
+        </div>
+
+        <div class="sr-gm-gifts-row">
+          {{#each this.gifts}}
+          {{#if this.name}}
+          <span class="sr-gm-gift {{#if this.used}}used{{/if}} {{#if this.disabled}}disabled{{/if}}" title="{{this.name}}">
+            {{this.name}}
+          </span>
+          {{/if}}
+          {{/each}}
+        </div>
+
+        <div class="sr-gm-reset-row">
+          <button type="button" class="sr-gm-reset-btn" data-action="reset-turn" title="Reset turn (gifts, seidr)">
+            <i class="fa-solid fa-rotate"></i> Turn
+          </button>
+          <button type="button" class="sr-gm-reset-btn" data-action="reset-chapter" title="Reset chapter (full heal, all resets)">
+            <i class="fa-solid fa-book"></i> Chapter
+          </button>
+          <button type="button" class="sr-gm-reset-btn sr-gm-reset-shock" data-action="reset-shock" title="Clear Death's Door & shock flags">
+            <i class="fa-solid fa-skull"></i> Shock
+          </button>
+          <button type="button" class="sr-gm-rune-pip {{#if this.hasRune}}active{{/if}}" data-action="toggle-rune" title="{{#if this.hasRune}}Revoke Rune{{else}}Award Rune{{/if}}">
+            <i class="fa-solid fa-gem"></i>
+          </button>
+        </div>
+
+      </div>
+      {{/each}}
+      {{else}}
+      <div class="sr-gm-empty">No champions on the active scene.</div>
+      {{/if}}
+
+    </section>
+
+    {{!-- AREAS TAB --}}
+    <section class="sr-gm-tab-page" data-tab="areas" hidden>
+
+      {{!-- Area Markers Palette --}}
+      <div class="sr-gm-section">
+        <div class="sr-gm-section-header">
+          <span class="sr-section-header">· Area Markers ·</span>
+          <div class="sr-gm-section-controls">
+            <button type="button" class="sr-gm-area-btn" data-action="area-lock" title="Lock/unlock area markers">
+              <i class="fa-solid fa-lock-open"></i>
+            </button>
+            <button type="button" class="sr-gm-area-btn sr-gm-area-reset" data-action="area-reset" title="Reset all area data">
+              <i class="fa-solid fa-rotate-left"></i>
+            </button>
+          </div>
+        </div>
+        <div class="sr-area-palette"></div>
+      </div>
+
+      {{!-- Connections --}}
+      <div class="sr-gm-section">
+        <div class="sr-gm-section-header">
+          <span class="sr-section-header">· Connections ·</span>
+          <div class="sr-gm-section-controls">
+            <button type="button" class="sr-gm-area-btn" data-action="area-connect" title="Draw connection lines on canvas">
+              <i class="fa-solid fa-project-diagram"></i>
+            </button>
+            <button type="button" class="sr-gm-area-btn" data-action="area-clear-lines" title="Clear drawn lines">
+              <i class="fa-solid fa-eraser"></i>
+            </button>
+          </div>
+        </div>
+        <div class="sr-area-matrix-container"></div>
+      </div>
+
+      {{!-- Area Settings --}}
+      <div class="sr-gm-section">
+        <div class="sr-gm-section-header">
+          <span class="sr-section-header">· Area Settings ·</span>
+        </div>
+        <div class="sr-area-settings-container"></div>
+      </div>
+
+    </section>
+
+  </div>
+</section>

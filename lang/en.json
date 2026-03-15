@@ -1,0 +1,34 @@
+{
+  "STORM_OF_RAVENS": {
+    "ActorType": {
+      "champion": "Champion",
+      "npc": "NPC"
+    },
+    "Qualities": {
+      "might": "Might",
+      "poise": "Poise",
+      "wisdom": "Wisdom",
+      "cunning": "Cunning"
+    },
+    "Creeds": {
+      "honor": "Honor",
+      "glory": "Glory",
+      "charity": "Charity",
+      "sagacity": "Sagacity",
+      "craft": "Craft",
+      "wrath": "Wrath",
+      "fate": "Fate"
+    },
+    "Combat": {
+      "vitality": "Vitality",
+      "defense": "Defense",
+      "armored": "Armored"
+    },
+    "Seidr": {
+      "runeWise": "Rune-Wise",
+      "ur": "Ur",
+      "oss": "Oss",
+      "kaun": "Kaun"
+    }
+  }
+}

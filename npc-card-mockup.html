@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NPC Card Mockup — Storm of Ravens</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0d0a08;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: 'Crimson Text', serif;
+    color: #f5eed6;
+    gap: 40px;
+  }
+
+  /* ---- CARD SHELL ---- */
+  .npc-card {
+    position: relative;
+    width: 350px;
+    height: 500px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 3px solid #2a1f18;
+    box-shadow: 0 0 30px rgba(0,0,0,0.8), inset 0 0 60px rgba(0,0,0,0.4);
+  }
+
+  /* ---- FULL-BLEED BACKDROP ---- */
+  .npc-card-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .npc-card-backdrop img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+  }
+
+  /* Darken bottom for readability */
+  .npc-card-backdrop::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      transparent 20%,
+      rgba(10, 8, 6, 0.3) 50%,
+      rgba(10, 8, 6, 0.85) 80%,
+      rgba(10, 8, 6, 0.95) 100%
+    );
+  }
+
+  /* ---- NAME BEHIND CHARACTER ---- */
+  .npc-card-backname {
+    position: absolute;
+    top: 35%;
+    left: 0;
+    right: 0;
+    z-index: 1;
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+    font-size: 48px;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    color: rgba(139, 26, 26, 0.25);
+    text-shadow: 0 0 30px rgba(139, 26, 26, 0.15);
+    text-align: center;
+    line-height: 1.1;
+    pointer-events: none;
+  }
+
+  /* ---- CHARACTER ART ---- */
+  .npc-card-character {
+    position: absolute;
+    top: 10%;
+    left: 100px;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    overflow: hidden;
+  }
+
+  .npc-card-character img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+  }
+
+  /* ---- NAME BANNER (top) ---- */
+  .npc-card-name {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 5;
+    text-align: center;
+    padding: 12px 10px 14px;
+    background: linear-gradient(to bottom, rgba(10,8,6,0.9) 0%, rgba(10,8,6,0.6) 70%, transparent 100%);
+  }
+
+  .npc-card-name h2 {
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+    font-size: 22px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #f5eed6;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.9), 0 0 20px rgba(139,26,26,0.4);
+  }
+
+  .npc-card-type {
+    font-family: 'Crimson Text', serif;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #8b1a1a;
+    margin-top: 2px;
+  }
+
+  /* ---- LEFT STAT COLUMN ---- */
+  .npc-stat-column {
+    position: absolute;
+    top: 80px;
+    left: 10px;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .npc-stat-pip {
+    width: 52px;
+    height: 52px;
+    background: rgba(10, 8, 6, 0.75);
+    border: 2px solid #3a2a1e;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+  }
+
+  .npc-stat-pip i { font-size: 16px; color: #c8a46e; }
+  .npc-stat-pip .stat-val {
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+    font-size: 16px;
+    color: #f5eed6;
+    line-height: 1;
+    margin-top: 2px;
+  }
+
+  .npc-stat-pip.vitality { border-color: #8b1a1a; }
+  .npc-stat-pip.vitality i { color: #e84040; }
+  .npc-stat-pip.initiative { border-color: #4a6a3a; }
+  .npc-stat-pip.initiative i { color: #6ee688; }
+
+  /* ---- SPECIAL TAGS (stacked left column) ---- */
+  .npc-specials-row {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    z-index: 6;
+  }
+
+  .npc-special-tag {
+    font-size: 10px;
+    font-family: 'Crimson Text', serif;
+    padding: 3px 8px;
+    border-radius: 3px;
+    background: rgba(139, 26, 26, 0.6);
+    border: 1px solid #5a2020;
+    color: #f0c8a0;
+    letter-spacing: 0.5px;
+  }
+
+  .npc-special-tag.passive {
+    background: rgba(60, 50, 40, 0.6);
+    border-color: #4a3a2a;
+    color: #c8a46e;
+  }
+
+  /* ---- BOTTOM ATTACK BAR ---- */
+  .npc-attack-bar {
+    position: absolute;
+    bottom: 0;
+    left: 90px;
+    right: 0;
+    z-index: 5;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .npc-attack-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    background: rgba(10, 8, 6, 0.8);
+    border: 1px solid #2a1f18;
+    border-radius: 6px;
+    backdrop-filter: blur(4px);
+  }
+
+  .npc-attack-icon {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+
+  .npc-attack-icon.melee { background: #8b1a1a; }
+  .npc-attack-icon.ranged { background: #1a4a6b; }
+  .npc-attack-icon i { font-size: 14px; color: #f5eed6; }
+
+  .npc-attack-info { flex: 1; min-width: 0; }
+  .npc-attack-name {
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: #f5eed6;
+  }
+  .npc-attack-detail { font-size: 11px; color: #a89878; }
+
+  .npc-attack-wounds {
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+    font-size: 20px;
+    color: #e84040;
+    text-shadow: 0 0 8px rgba(232, 64, 64, 0.4);
+    width: 30px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  /* ---- TUNING PANEL ---- */
+  .tuning {
+    background: #1a1210;
+    border: 1px solid #3a2a1e;
+    border-radius: 6px;
+    padding: 16px;
+    font-size: 12px;
+    color: #a89878;
+    min-width: 220px;
+  }
+
+  .tuning h3 {
+    font-family: 'Cinzel', serif;
+    color: #f5eed6;
+    margin-bottom: 12px;
+    font-size: 14px;
+  }
+
+  .tuning .section {
+    margin-bottom: 12px;
+    border-bottom: 1px solid #2a1f18;
+    padding-bottom: 8px;
+  }
+
+  .tuning .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #6a5a4a;
+    margin-bottom: 6px;
+  }
+
+  .tuning label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+  }
+
+  .tuning input {
+    width: 60px;
+    background: #0d0a08;
+    border: 1px solid #3a2a1e;
+    color: #f5eed6;
+    padding: 2px 4px;
+    border-radius: 3px;
+    text-align: right;
+  }
+</style>
+</head>
+<body>
+
+<!-- THE CARD -->
+<div class="npc-card" id="card">
+
+  <div class="npc-card-backdrop" id="backdrop">
+    <img src="summoner_temple.png" alt="backdrop">
+  </div>
+
+  <div class="npc-card-backname">Draugr<br>Jarl</div>
+
+  <div class="npc-card-character" id="character">
+    <img src="volcanist_portrait.png" alt="character">
+  </div>
+
+  <div class="npc-card-name">
+    <h2>Draugr Jarl</h2>
+    <div class="npc-card-type">Elite · Monster</div>
+  </div>
+
+  <div class="npc-stat-column">
+    <div class="npc-stat-pip vitality">
+      <i class="fa-solid fa-heart"></i>
+      <span class="stat-val">8</span>
+    </div>
+    <div class="npc-stat-pip initiative">
+      <i class="fa-solid fa-bolt"></i>
+      <span class="stat-val">4</span>
+    </div>
+  </div>
+
+  <div class="npc-specials-row">
+    <span class="npc-special-tag passive">Undead</span>
+    <span class="npc-special-tag passive">Armored</span>
+    <span class="npc-special-tag">War Cry</span>
+    <span class="npc-special-tag">Shield Wall</span>
+  </div>
+
+  <div class="npc-attack-bar">
+    <div class="npc-attack-row">
+      <div class="npc-attack-icon melee"><i class="fa-solid fa-axe-battle"></i></div>
+      <div class="npc-attack-info">
+        <div class="npc-attack-name">Runed Greatsword</div>
+        <div class="npc-attack-detail">Melee · Touch</div>
+      </div>
+      <div class="npc-attack-wounds">4</div>
+    </div>
+    <div class="npc-attack-row">
+      <div class="npc-attack-icon melee"><i class="fa-solid fa-shield"></i></div>
+      <div class="npc-attack-info">
+        <div class="npc-attack-name">Shield Bash</div>
+        <div class="npc-attack-detail">Melee · Touch · Stun</div>
+      </div>
+      <div class="npc-attack-wounds">2</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- TUNING PANEL -->
+<div class="tuning">
+  <h3>Container Sizes</h3>
+
+  <div class="section">
+    <div class="section-title">Card</div>
+    <label>Width <input type="number" value="350" oninput="document.getElementById('card').style.width=this.value+'px'"></label>
+    <label>Height <input type="number" value="500" oninput="document.getElementById('card').style.height=this.value+'px'"></label>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Backdrop Image</div>
+    <label>Top <input type="number" value="0" oninput="document.getElementById('backdrop').style.top=this.value+'px'"></label>
+    <label>Left <input type="number" value="0" oninput="document.getElementById('backdrop').style.left=this.value+'px'"></label>
+    <label>Right <input type="number" value="0" oninput="document.getElementById('backdrop').style.right=this.value+'px'"></label>
+    <label>Bottom <input type="number" value="0" oninput="document.getElementById('backdrop').style.bottom=this.value+'px'"></label>
+    <label>Padding <input type="number" value="0" oninput="document.getElementById('backdrop').style.padding=this.value+'px'"></label>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Character Image</div>
+    <label>Top % <input type="number" value="10" oninput="document.getElementById('character').style.top=this.value+'%'"></label>
+    <label>Left <input type="number" value="100" oninput="document.getElementById('character').style.left=this.value+'px'"></label>
+    <label>Right <input type="number" value="0" oninput="document.getElementById('character').style.right=this.value+'px'"></label>
+    <label>Bottom <input type="number" value="0" oninput="document.getElementById('character').style.bottom=this.value+'px'"></label>
+    <label>Padding <input type="number" value="0" oninput="document.getElementById('character').style.padding=this.value+'px'"></label>
+  </div>
+</div>
+
+</body>
+</html>

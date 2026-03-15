@@ -1,0 +1,227 @@
+<section class="sr-champion-sheet">
+
+  {{!-- PERSISTENT HEADER --}}
+  <header class="sr-sheet-header">
+    <input class="sr-name-input" type="text" name="name" value="{{actor.name}}" placeholder="Champion Name">
+  </header>
+
+  {{!-- LAYOUT: tabs on right, content on left --}}
+  <div class="sr-sheet-body">
+
+    {{!-- TAB CONTENT AREA --}}
+    <div class="sr-tab-content">
+
+      {{!-- TAB 1: QUALITIES --}}
+      <section class="sr-tab-page" data-tab="qualities">
+
+        <div class="sr-section-header">· Qualities ·</div>
+
+        {{#each qualities}}
+        <div class="sr-quality-row">
+          <div class="sr-quality-banner">
+            <span class="sr-quality-name">{{@key}}</span>
+          </div>
+          <input class="sr-quality-value" type="number" name="system.qualities.{{@key}}.value"
+                 value="{{this.value}}" min="1" max="10">
+          <label class="sr-shock-label">
+            <input class="sr-checkbox" type="checkbox" name="system.shock.{{@key}}" {{checked (lookup ../shock @key)}}>
+            Shock
+          </label>
+        </div>
+        {{/each}}
+
+        {{!-- Defense row --}}
+        <div class="sr-quality-row">
+          <div class="sr-quality-banner">
+            <span class="sr-quality-name">Defense</span>
+          </div>
+          <input class="sr-quality-value" type="number" name="system.defense.value"
+                 value="{{defense.value}}" min="0" max="10">
+          <label class="sr-shock-label">
+            <input class="sr-checkbox" type="checkbox" name="system.armored" {{checked armored}}>
+            Armored
+          </label>
+        </div>
+
+        {{!-- VITALITY --}}
+        <div class="sr-section-header sr-vitality-header">· Vitality ·</div>
+        <div class="sr-vitality-track">
+          {{#each vitalityPips}}
+          <div class="sr-vitality-pip {{#if this.filled}}filled{{/if}} {{#if this.isMax}}max-marker{{/if}}"
+               data-pip="{{this.index}}">
+            <span class="sr-pip-number">{{this.index}}</span>
+          </div>
+          {{/each}}
+        </div>
+
+      </section>
+
+      {{!-- TAB 2: CREEDS --}}
+      <section class="sr-tab-page" data-tab="creeds" hidden>
+
+        <div class="sr-section-header">· Creeds ·</div>
+
+        {{#each creeds}}
+        <div class="sr-creed-row">
+          <label class="sr-creed-label">{{@key}}</label>
+          <div class="sr-creed-pips" data-creed="{{@key}}">
+            {{#each (lookup ../creedPips @key)}}
+            <span class="sr-creed-pip {{#if this}}filled{{/if}}">{{#if this}}◆{{else}}◇{{/if}}</span>
+            {{/each}}
+          </div>
+          <input type="hidden" name="system.creeds.{{@key}}.value" value="{{this.value}}">
+          <label class="sr-creed-evoked-label {{#if this.evoked}}evoked{{/if}}">
+            <input class="sr-checkbox" type="checkbox" name="system.creeds.{{@key}}.evoked" {{checked this.evoked}}>
+            Evoked
+          </label>
+        </div>
+        {{/each}}
+
+      </section>
+
+      {{!-- TAB 3: GIFTS --}}
+      <section class="sr-tab-page" data-tab="gifts" hidden>
+
+        <div class="sr-section-header">· Gifts ·</div>
+
+        <div class="sr-equipped-gifts">
+          {{#each gifts}}
+          <div class="sr-equipped-gift {{#if this.used}}used{{/if}} {{#unless (lookup ../slotActive this.slot)}}inactive{{/unless}}">
+            <div class="sr-gift-slot-num">{{this.slot}}</div>
+            {{#if this.name}}
+            <div class="sr-gift-info">
+              <span class="sr-gift-label">{{this.name}}</span>
+              <span class="sr-gift-meta">{{this.favoredQuality}} · {{this.timing}}</span>
+            </div>
+            <label class="sr-gift-used-label">
+              <input class="sr-checkbox sr-gift-used-toggle" type="checkbox" data-gift-index="{{@index}}" {{checked this.used}}>
+              Used
+            </label>
+            {{else}}
+            <span class="sr-gift-label empty">Empty Slot</span>
+            {{/if}}
+          </div>
+          {{/each}}
+        </div>
+
+        <button type="button" class="sr-gifts-btn">
+          <i class="fa-solid fa-hand-sparkles"></i> GIFTS
+        </button>
+
+      </section>
+
+      {{!-- TAB 4: GEAR --}}
+      <section class="sr-tab-page" data-tab="gear" hidden>
+
+        <div class="sr-section-header">· Weapons ·</div>
+
+        <div class="sr-equipped-weapons">
+          {{#each weapons}}
+          <div class="sr-equipped-weapon {{#unless this.name}}empty{{/unless}}">
+            {{#if this.name}}
+            <i class="{{#if (eq this.type "ranged")}}fa-solid fa-bow-arrow{{else}}fa-solid fa-sword{{/if}} sr-weapon-icon"></i>
+            <div class="sr-weapon-info">
+              <span class="sr-weapon-label">{{this.name}}</span>
+              <span class="sr-weapon-meta">{{this.type}} · {{this.range}}</span>
+            </div>
+            {{else}}
+            <i class="fa-solid fa-circle-dashed sr-weapon-icon empty"></i>
+            <span class="sr-weapon-label empty">Empty Slot</span>
+            {{/if}}
+          </div>
+          {{/each}}
+        </div>
+
+        <button type="button" class="sr-arms-btn">
+          <i class="fa-solid fa-swords"></i> ARMS
+        </button>
+
+        <div class="sr-section-header">· Seidr ·</div>
+
+        <div class="sr-seidr-row">
+          <label class="sr-seidr-label">
+            <input class="sr-checkbox" type="checkbox" name="system.seidr.runeWise" {{checked seidr.runeWise}}>
+            Rune-Wise
+          </label>
+          <div class="sr-stat-inline">
+            <label class="sr-stat-label">Runes</label>
+            <input class="sr-stat-input sr-small" type="number" name="system.runes.count"
+                   value="{{runes.count}}" min="0">
+          </div>
+        </div>
+
+        <div class="sr-galdrar-row">
+          {{#each seidr.galdrar}}
+          <label class="sr-galdr-label">
+            <input class="sr-checkbox" type="checkbox" name="system.seidr.galdrar.{{@key}}.used" {{checked this.used}}>
+            {{@key}}
+          </label>
+          {{/each}}
+        </div>
+
+      </section>
+
+      {{!-- TAB 5: BIO --}}
+      <section class="sr-tab-page" data-tab="bio" hidden>
+
+        <div class="sr-section-header">· Art ·</div>
+        <div class="sr-art-row">
+          <div class="sr-art-field">
+            <label class="sr-stat-label">Portrait</label>
+            <div class="sr-art-preview" data-target="img">
+              <img src="{{actor.img}}" alt="Portrait">
+              <button type="button" class="sr-art-pick" data-target="img"><i class="fa-solid fa-file-image"></i></button>
+            </div>
+          </div>
+          <div class="sr-art-field">
+            <label class="sr-stat-label">Token</label>
+            <div class="sr-art-preview" data-target="prototypeToken.texture.src">
+              <img src="{{tokenSrc}}" alt="Token">
+              <button type="button" class="sr-art-pick" data-target="prototypeToken.texture.src"><i class="fa-solid fa-file-image"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <label class="sr-ring-art-toggle">
+          <input class="sr-checkbox" type="checkbox" name="system.ringArt" {{checked ringArt}}>
+          Ring Menu Art
+        </label>
+
+        <div class="sr-section-header">· Alignment ·</div>
+        <div class="sr-bio-field">
+          <label class="sr-stat-label">Divinity</label>
+          <input class="sr-text-input" type="text" name="system.alignment.divinity"
+                 value="{{alignment.divinity}}" placeholder="Patron deity">
+        </div>
+
+        <div class="sr-section-header">· Biography ·</div>
+        <div class="sr-biography">
+          {{editor biography target="system.biography" button=true editable=true}}
+        </div>
+
+      </section>
+
+    </div>
+
+    {{!-- TAB BAR (right side) --}}
+    <nav class="sr-tab-bar">
+      <button type="button" class="sr-tab active" data-tab="qualities" title="Qualities">
+        <i class="fa-solid fa-fist-raised"></i>
+      </button>
+      <button type="button" class="sr-tab" data-tab="creeds" title="Creeds">
+        <i class="fa-solid fa-balance-scale"></i>
+      </button>
+      <button type="button" class="sr-tab" data-tab="gifts" title="Gifts">
+        <i class="fa-solid fa-hand-sparkles"></i>
+      </button>
+      <button type="button" class="sr-tab" data-tab="gear" title="Gear & Seidr">
+        <i class="fa-solid fa-shield-alt"></i>
+      </button>
+      <button type="button" class="sr-tab" data-tab="bio" title="Biography">
+        <i class="fa-solid fa-scroll"></i>
+      </button>
+    </nav>
+
+  </div>
+
+</section>

@@ -1,0 +1,38 @@
+{
+  "id": "storm-of-ravens",
+  "title": "Storm of Ravens",
+  "description": "A Mythic Battles: Ragnarok RPG system with a Secret of Mana-style ring menu interface.",
+  "version": "0.1.0",
+  "compatibility": {
+    "minimum": "13",
+    "verified": "13"
+  },
+  "authors": [
+    {
+      "name": "Anton"
+    }
+  ],
+  "esmodules": ["storm-of-ravens.mjs"],
+  "styles": ["css/storm-of-ravens.css"],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "documentTypes": {
+    "Actor": {
+      "champion": {},
+      "npc": {},
+      "gmtools": {}
+    },
+    "Item": {}
+  },
+  "grid": {
+    "type": 1
+  },
+  "primaryTokenAttribute": "vitality",
+  "socket": false,
+  "background": ""
+}

@@ -1,0 +1,134 @@
+<section class="sr-npc-sheet">
+
+  {{!-- HEADER --}}
+  <header class="sr-npc-header">
+    <input class="sr-name-input" type="text" name="name" value="{{actor.name}}" placeholder="NPC Name">
+    <div class="sr-npc-tab-icons">
+      <button type="button" class="sr-npc-tab-btn active" data-tab="stats" title="Stats">
+        <i class="fa-solid fa-skull"></i>
+      </button>
+      <button type="button" class="sr-npc-tab-btn" data-tab="bio" title="Art & Bio">
+        <i class="fa-solid fa-image"></i>
+      </button>
+    </div>
+  </header>
+
+  <div class="sr-npc-content">
+
+    {{!-- TAB 1: STATS --}}
+    <section class="sr-tab-page" data-tab="stats">
+
+      {{!-- TYPE & INITIATIVE --}}
+      <div class="sr-npc-row">
+        <label class="sr-npc-label">Type</label>
+        <select name="system.characterType" class="sr-npc-select">
+          <option value="monster" {{#if (eq characterType "monster")}}selected{{/if}}>Monster</option>
+          <option value="hero" {{#if (eq characterType "hero")}}selected{{/if}}>Hero</option>
+          <option value="divinity" {{#if (eq characterType "divinity")}}selected{{/if}}>Divinity</option>
+        </select>
+      </div>
+
+      <div class="sr-npc-row">
+        <label class="sr-npc-label">Initiative</label>
+        <input class="sr-npc-number" type="number" name="system.initiative" value="{{initiative}}" min="1" max="6">
+      </div>
+
+      {{!-- VITALITY --}}
+      <div class="sr-section-header">· Vitality ·</div>
+      <div class="sr-npc-row">
+        <label class="sr-npc-label">Current</label>
+        <input class="sr-npc-number" type="number" name="system.vitality.value" value="{{vitality.value}}" min="0">
+        <label class="sr-npc-label" style="margin-left: 8px;">Max</label>
+        <input class="sr-npc-number" type="number" name="system.vitality.max" value="{{vitality.max}}" min="1">
+      </div>
+
+      {{!-- ATTACKS --}}
+      <div class="sr-section-header">· Attacks ·</div>
+      {{#each attacks}}
+      <div class="sr-npc-attack-row" data-index="{{@index}}">
+        <input class="sr-npc-text" type="text" name="system.attacks.{{@index}}.name" value="{{this.name}}" placeholder="Attack name">
+        <select name="system.attacks.{{@index}}.type" class="sr-npc-select-sm">
+          <option value="melee" {{#if (eq this.type "melee")}}selected{{/if}}>Melee</option>
+          <option value="ranged" {{#if (eq this.type "ranged")}}selected{{/if}}>Ranged</option>
+        </select>
+        <select name="system.attacks.{{@index}}.range" class="sr-npc-select-sm">
+          <option value="touch" {{#if (eq this.range "touch")}}selected{{/if}}>Touch</option>
+          <option value="close" {{#if (eq this.range "close")}}selected{{/if}}>Close</option>
+          <option value="medium" {{#if (eq this.range "medium")}}selected{{/if}}>Medium</option>
+          <option value="long" {{#if (eq this.range "long")}}selected{{/if}}>Long</option>
+        </select>
+        <input class="sr-npc-number-sm" type="number" name="system.attacks.{{@index}}.wounds" value="{{this.wounds}}" min="0">
+        <span class="sr-npc-wounds-label">W</span>
+      </div>
+      {{/each}}
+
+      {{!-- SPECIALS --}}
+      <div class="sr-section-header">· Special Abilities ·</div>
+      {{#each specials}}
+      <div class="sr-npc-special-row" data-index="{{@index}}">
+        <input class="sr-npc-text" type="text" name="system.specials.{{@index}}.name" value="{{this.name}}" placeholder="Ability name">
+        <select name="system.specials.{{@index}}.type" class="sr-npc-select-sm">
+          <option value="melee" {{#if (eq this.type "melee")}}selected{{/if}}>Melee</option>
+          <option value="ranged" {{#if (eq this.type "ranged")}}selected{{/if}}>Ranged</option>
+          <option value="area" {{#if (eq this.type "area")}}selected{{/if}}>Area</option>
+          <option value="passive" {{#if (eq this.type "passive")}}selected{{/if}}>Passive</option>
+        </select>
+        <select name="system.specials.{{@index}}.range" class="sr-npc-select-sm">
+          <option value="touch" {{#if (eq this.range "touch")}}selected{{/if}}>Touch</option>
+          <option value="close" {{#if (eq this.range "close")}}selected{{/if}}>Close</option>
+          <option value="medium" {{#if (eq this.range "medium")}}selected{{/if}}>Medium</option>
+          <option value="long" {{#if (eq this.range "long")}}selected{{/if}}>Long</option>
+        </select>
+        <input class="sr-npc-number-sm" type="number" name="system.specials.{{@index}}.wounds" value="{{this.wounds}}" min="0">
+        <span class="sr-npc-wounds-label">W</span>
+        <button type="button" class="sr-npc-delete-btn" data-action="deleteSpecial" data-index="{{@index}}">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="sr-npc-rules-row" data-index="{{@index}}">
+        <input class="sr-npc-text sr-npc-rules" type="text" name="system.specials.{{@index}}.rules" value="{{this.rules}}" placeholder="Rules text">
+      </div>
+      {{/each}}
+      <button type="button" class="sr-npc-add-btn" data-action="addSpecial">
+        <i class="fa-solid fa-plus"></i> Add Special
+      </button>
+
+    </section>
+
+    {{!-- TAB 2: BIO --}}
+    <section class="sr-tab-page" data-tab="bio" hidden>
+
+      <div class="sr-section-header">· Art ·</div>
+      <div class="sr-art-row">
+        <div class="sr-art-field">
+          <label class="sr-stat-label">Portrait</label>
+          <div class="sr-art-preview" data-target="img">
+            <img src="{{actor.img}}" alt="Portrait">
+            <button type="button" class="sr-art-pick" data-target="img"><i class="fa-solid fa-file-image"></i></button>
+          </div>
+        </div>
+        <div class="sr-art-field">
+          <label class="sr-stat-label">Token</label>
+          <div class="sr-art-preview" data-target="prototypeToken.texture.src">
+            <img src="{{tokenSrc}}" alt="Token">
+            <button type="button" class="sr-art-pick" data-target="prototypeToken.texture.src"><i class="fa-solid fa-file-image"></i></button>
+          </div>
+        </div>
+        <div class="sr-art-field">
+          <label class="sr-stat-label">Backdrop</label>
+          <div class="sr-art-preview" data-target="system.backdrop">
+            <img src="{{backdropSrc}}" alt="Backdrop">
+            <button type="button" class="sr-art-pick" data-target="system.backdrop"><i class="fa-solid fa-file-image"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sr-section-header">· Biography ·</div>
+      <div class="sr-biography">
+        {{editor biography target="system.biography" button=true editable=true}}
+      </div>
+
+    </section>
+
+  </div>
+</section>
